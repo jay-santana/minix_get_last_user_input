@@ -1,0 +1,55 @@
+--- a/minix/include/minix/com.h
++++ b/minix/include/minix/com.h
+@@ -836,6 +836,7 @@
+ 
+ #define TTY_INPUT_UP		(TTY_RQ_BASE + 2) /* input server is up */
+ #define TTY_INPUT_EVENT		(TTY_RQ_BASE + 3) /* relayed input event */
++#define TTY_GET_LAST_USER_INPUT (TTY_RQ_BASE + 4)
+ 
+ /*===========================================================================*
+  *			Messages for input server and drivers		     *
+--- a/minix/drivers/tty/tty/tty.h
++++ b/minix/drivers/tty/tty/tty.h
+@@ -2,6 +2,7 @@
+ 
+ #include <minix/chardriver.h>
+ #include <minix/timers.h>
++extern int last_user_input;
+ 
+ /* First minor numbers for the various classes of TTY devices. */
+ #define CONS_MINOR	   0
+--- a/minix/drivers/tty/tty/tty.c
++++ b/minix/drivers/tty/tty/tty.c
+@@ -38,6 +38,7 @@
+ #include <sys/select.h>
+ 
+ unsigned long rs_irq_set = 0;
++int last_user_input = -1;
+ 
+ /* Address of a tty structure. */
+ #define tty_addr(line)	(&tty_table[line])
+@@ -205,6 +206,14 @@
+ 	}
+ 
+ 	switch (tty_mess.m_type) { 
++	case TTY_GET_LAST_USER_INPUT:
++		/* Only PM may query the keyboard state. */
++		if (tty_mess.m_source != PM_PROC_NR)
++			tty_mess.m_type = EPERM;
++		else
++			tty_mess.m_type = last_user_input < 0 ? EAGAIN : last_user_input;
++		(void) ipc_sendnb(tty_mess.m_source, &tty_mess);
++		continue;
+ 	case TTY_FKEY_CONTROL:		/* (un)register a fkey observer */
+ 		do_fkey_ctl(&tty_mess);
+ 		continue;
+--- a/minix/drivers/tty/tty/arch/i386/keyboard.c
++++ b/minix/drivers/tty/tty/arch/i386/keyboard.c
+@@ -210,6 +210,7 @@
+ 
+ 	if (ch <= 0xFF) {
+ 		/* A normal character. */
++		last_user_input = ch;
+ 		buf[0] = ch;
+ 		(void) in_process(tp, buf, 1);
+ 	} else
