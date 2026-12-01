@@ -1,0 +1,40 @@
+--- a/minix/lib/libc/sys/Makefile.inc
++++ b/minix/lib/libc/sys/Makefile.inc
+@@ -24,6 +24,8 @@
+ 	_exit.c _ucontext.c environ.c __getcwd.c vfork.c sizeup.c init.c \
+ 	getrusage.c setrlimit.c setpgid.c
+ 
++SRCS+= get_last_user_input.c
++
+ # Minix specific syscalls / utils.
+ SRCS+= cprofile.c sprofile.c stack_utils.c _mcontext.c
+ 
+--- /dev/null
++++ b/minix/lib/libc/sys/get_last_user_input.c
+@@ -0,0 +1,13 @@
++#include <sys/cdefs.h>
++#include "namespace.h"
++#include <lib.h>
++#include <string.h>
++#include <unistd.h>
++
++int get_last_user_input(void)
++{
++    message m;
++
++    memset(&m, 0, sizeof(m));
++    return _syscall(PM_PROC_NR, PM_GET_LAST_USER_INPUT, &m);
++}
+--- a/include/unistd.h
++++ b/include/unistd.h
+@@ -411,5 +411,10 @@
+ extern	 char *suboptarg;	/* getsubopt(3) external variable */
+ #endif
+ 
++#if defined(__minix)
++/* Last console keyboard byte, or -1 with errno set. */
++int get_last_user_input(void);
++#endif
++
+ __END_DECLS
+ #endif /* !_UNISTD_H_ */
