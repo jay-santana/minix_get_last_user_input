@@ -1,0 +1,62 @@
+--- a/minix/include/minix/callnr.h
++++ b/minix/include/minix/callnr.h
+@@ -59,7 +59,9 @@
+ #define PM_GETPROCNR		(PM_BASE + 46)
+ #define PM_GETSYSINFO		(PM_BASE + 47)
+ 
+-#define NR_PM_CALLS		48	/* highest number from base plus one */
++#define PM_GET_LAST_USER_INPUT (PM_BASE + 48)
++
++#define NR_PM_CALLS		49	/* highest number from base plus one */
+ 
+ /*===========================================================================*
+  *				Calls to VFS				     *
+--- a/minix/servers/pm/proto.h
++++ b/minix/servers/pm/proto.h
+@@ -89,3 +89,6 @@
+ int nice_to_priority(int nice, unsigned *new_q);
+ int pm_isokendpt(int ep, int *proc);
+ void tell_vfs(struct mproc *rmp, message *m_ptr);
++
++/* last_user_input.c */
++int do_get_last_user_input(void);
+--- a/minix/servers/pm/table.c
++++ b/minix/servers/pm/table.c
+@@ -12,6 +12,7 @@
+ #define CALL(n)	[((n) - PM_BASE)]
+ 
+ int (* const call_vec[NR_PM_CALLS])(void) = {
++	CALL(PM_GET_LAST_USER_INPUT) = do_get_last_user_input,
+ 	CALL(PM_EXIT)		= do_exit,		/* _exit(2) */
+ 	CALL(PM_FORK)		= do_fork,		/* fork(2) */
+ 	CALL(PM_WAITPID)	= do_waitpid,		/* waitpid(2) */
+--- a/minix/servers/pm/Makefile
++++ b/minix/servers/pm/Makefile
+@@ -14,4 +14,6 @@
+ CPPFLAGS.schedule.c+=	-I${NETBSDSRCDIR}/minix
+ CPPFLAGS.utility.c+=	-I${NETBSDSRCDIR}/minix
+ 
++SRCS+= last_user_input.c
++
+ .include <minix.service.mk>
+--- /dev/null
++++ b/minix/servers/pm/last_user_input.c
+@@ -0,0 +1,18 @@
++#include "pm.h"
++#include <minix/com.h>
++#include <minix/ds.h>
++#include <lib.h>
++#include <string.h>
++
++int do_get_last_user_input(void)
++{
++    endpoint_t tty_endpoint;
++    message m;
++    int r;
++
++    r = ds_retrieve_label_endpt("tty", &tty_endpoint);
++    if (r != OK)
++        return r;
++    memset(&m, 0, sizeof(m));
++    return _taskcall(tty_endpoint, TTY_GET_LAST_USER_INPUT, &m);
++}
