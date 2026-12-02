@@ -224,14 +224,14 @@ O resultado esperado é o byte `98` e código de saída `0`. Para fazer uma cons
 As três capturas abaixo utilizam a mesma largura para manter um padrão visual. Clique em qualquer imagem para abri-la em tamanho original.
 
 <p align="center">
-  <a href="evidencias/03-compilacao-original-log.png">
-    <img src="evidencias/03-compilacao-original-log.png" alt="Terminal da VM com o registro da compilação original do MINIX" width="32%">
+  <a href="evidencias/01-compilacao-original-log.png">
+    <img src="evidencias/01-compilacao-original-log.png" alt="Terminal da VM com o registro da compilação original do MINIX" width="32%">
   </a>
-  <a href="evidencias/05-compilacao-modificada-log.png">
-    <img src="evidencias/05-compilacao-modificada-log.png" alt="Registro da compilação do MINIX com a implementação da System Call" width="32%">
+  <a href="evidencias/02-compilacao-modificada-log.png">
+    <img src="evidencias/02-compilacao-modificada-log.png" alt="Registro da compilação do MINIX com a implementação da System Call" width="32%">
   </a>
-  <a href="evidencias/04-teste-execucao-validado.png">
-    <img src="evidencias/04-teste-execucao-validado.png" alt="Execução do programa de teste da System Call" width="32%">
+  <a href="evidencias/03-teste-execucao-validado.png">
+    <img src="evidencias/03-teste-execucao-validado.png" alt="Execução do programa de teste da System Call" width="32%">
   </a>
 </p>
 
