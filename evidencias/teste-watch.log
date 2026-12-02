@@ -1,0 +1,4 @@
+Observe por 30 segundos; digite na janela da VM, sem precisar de Enter.
+Ultimo byte: 13 (0x0d) ENTER (CR)
+Ultimo byte: 97 (0x61) caractere: 'a'
+Ultimo byte: 98 (0x62) caractere: 'b'
