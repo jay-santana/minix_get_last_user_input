@@ -253,7 +253,7 @@ As três capturas abaixo utilizam a mesma largura para manter um padrão visual.
 
 Projeto desenvolvido por estudantes do curso de Ciência da Computação da Universidade do Estado do Rio Grande do Norte (UERN).
 
-- **Joelson Dias** — [GitHub](https://github.com/JaelsonDiasJr).
+- **Jaelson Dias** — [GitHub](https://github.com/JaelsonDiasJr).
 - **Jayanny Santana** — [GitHub](https://github.com/jay-santana).
 
 ---
